@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>calculadora de notas</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+    <div class="box">    
+      <h1>calculadora de medias</h1>
+      <br>
+      <br>  
+    
+    <div><input id="input1" placeholder="nota prova" type="number" required > </div> 
+      <br>
+      <br> 
+    
+    <div> <input id="input2" placeholder="nota trabalho" type="number" required ></div>
+      <br>
+      <br> 
+
+    <div><input id="input3" placeholder="nota teste" type="number" required ></div>
+      <br>
+      <br> 
+      <button class="botao_maneiro" onclick="funcao_do_botao()">clique aqui e descubra sua nota </button>
+
+    </div>
+      <br>
+      <br>
+    
+      <p id ="resultado"></p>
+    
+
+    
+</body>
+</html>
+
+
+<script>
+document.querySelector("h1").style.textAlign = "center"
+document.querySelector("h1").style.color = "blue"
+document.getElementById("input1").style.textAlign = "center"
+document.getElementById("input2").style.textAlign = "center"
+document.getElementById("input3").style.textAlign = "center"
+document.querySelector(".box").style.textAlign = "center"
+
+
+
+
+function funcao_do_botao() {
+   const notaProva = Number(document.getElementById("input1").value)
+   const notaTrabalho = Number(document.getElementById("input2").value)
+   const notaTeste = Number(document.getElementById("input3").value)
+
+   
+   const media = (notaProva/10*4) + (notaTrabalho/10*3) + (notaTeste/10*3)
+
+   
+  
+  if(media >=9){   const p = document.getElementById("resultado")
+   p.textContent = "Parabéns sua média é: " + media.toFixed(2)
+
+   p.style.fontSize = "20px"
+   p.style.color = "#008000"
+   p.style.fontWeight = "bold"}
+
+   if(media <9 && media >=7){   const p = document.getElementById("resultado")
+   p.textContent = "Parabéns sua média é: " + media.toFixed(2)
+
+   p.style.fontSize = "20px"
+   p.style.color = "#008000"
+   p.style.fontWeight = "bold"}
+  
+  if (media < 7 ){
+       const p = document.getElementById("resultado")
+   p.textContent = "sua média é: " + media.toFixed(2)
+
+   p.style.fontSize = "20px"
+   p.style.color = "red"
+   p.style.fontWeight = "bold"}
+
+
+   }
+  
+
+
+   
+  
+
+
+ </script>
